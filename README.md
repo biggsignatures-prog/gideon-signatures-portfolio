@@ -1,18 +1,38 @@
 # Gideon Signatures Portfolio
 
-Personal portfolio for James Gideon Onyedikachi — Creative Director, Video Editor and Graphic Designer.
+Portfolio website for **James Gideon Onyedikachi** — Creative Director, Graphic Designer and Video Editor.
 
-## Portfolio sections
+## Stack
 
-- Graphic Design — brand identity, social media design, campaign creatives and selected client work.
-- Video Editing — storytelling edits, promotional videos, motion-led content and selected client work.
+- Next.js App Router
+- TypeScript
+- Sanity Studio CMS at `/studio`
+- Responsive editorial design system
 
-## Planned platform
+## Run locally
 
-- Next.js frontend based on the Collected portfolio architecture.
-- Sanity Studio for uploading and managing projects, images and video embeds.
-- Netlify deployment, with a custom domain configured after launch.
+1. Install Node.js 20 or newer.
+2. Install dependencies: `npm install`
+3. Copy `.env.example` to `.env.local`.
+4. Create a Sanity project at [sanity.io/manage](https://www.sanity.io/manage) and add its project ID to `.env.local`.
+5. Start the site: `npm run dev`
 
-## Project status
+Open `http://localhost:3000` for the portfolio and `http://localhost:3000/studio` for the content dashboard.
 
-Repository initialized. Website implementation and CMS configuration are the next steps.
+## Content management
+
+The Sanity Studio includes:
+
+- **Portfolio project** documents for graphic design, video editing and creative direction.
+- Cover images, galleries, uploaded video files and YouTube/Vimeo embeds.
+- Client, year, role, summaries and long-form case studies.
+- Featured-project toggle and display ordering.
+- **Website settings** for professional name, headline, introduction and contact links.
+
+## Current content status
+
+The homepage currently uses designed preview artwork until real project images and videos are uploaded. Replace those previews with approved portfolio assets before public launch. No project metrics or client results have been fabricated.
+
+## Deployment
+
+Deploy the repository to Netlify or another Next.js-compatible host. Configure the Sanity environment variables in the hosting dashboard before publishing the CMS workflow.
