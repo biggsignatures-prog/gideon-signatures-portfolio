@@ -1,6 +1,19 @@
 import { getPortfolioProjects } from "../lib/sanity";
 
-const projects = [
+type ProjectCard = {
+  number: string;
+  name: string;
+  category: string;
+  type: string;
+  className: string;
+  mark: string;
+  headline: string;
+  note: string;
+  coverUrl?: string;
+  slug?: string;
+};
+
+const projects: ProjectCard[] = [
   {
     number: "01",
     name: "Spendify",
@@ -69,7 +82,7 @@ const services = [
 
 export default async function Home() {
   const liveProjects = await getPortfolioProjects();
-  const visibleProjects = liveProjects.length
+  const visibleProjects: ProjectCard[] = liveProjects.length
     ? liveProjects.map((project: { title: string; category: string; client?: string; year?: number; role?: string; summary?: string; coverUrl?: string; slug: string }, index: number) => ({
         number: String(index + 1).padStart(2, "0"),
         name: project.title,
