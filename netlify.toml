@@ -3,3 +3,5 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  NEXT_PUBLIC_SANITY_PROJECT_ID = "60gnlqas"
+  NEXT_PUBLIC_SANITY_DATASET = "production"
