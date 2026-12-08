@@ -70,7 +70,7 @@ const services = [
 export default async function Home() {
   const liveProjects = await getPortfolioProjects();
   const visibleProjects = liveProjects.length
-    ? liveProjects.map((project: { title: string; category: string; client?: string; year?: number; role?: string; summary?: string; coverUrl?: string }, index: number) => ({
+    ? liveProjects.map((project: { title: string; category: string; client?: string; year?: number; role?: string; summary?: string; coverUrl?: string; slug: string }, index: number) => ({
         number: String(index + 1).padStart(2, "0"),
         name: project.title,
         category: project.category === "video-editing" ? "Video Editing" : project.category === "graphic-design" ? "Graphic Design" : "Creative Direction",
@@ -80,6 +80,7 @@ export default async function Home() {
         headline: project.summary || project.title,
         note: [project.client, project.role, project.year].filter(Boolean).join(" · ") || "Selected portfolio project",
         coverUrl: project.coverUrl,
+        slug: project.slug,
       }))
     : projects;
 
@@ -138,6 +139,7 @@ export default async function Home() {
         <div className="project-grid">
           {visibleProjects.map((project) => (
             <article className="project-card" key={project.number}>
+              <a className="project-link" href={"slug" in project && project.slug ? `/work/${project.slug}` : "#contact"}>
               <div className={`project-art ${project.className}`} style={"coverUrl" in project && project.coverUrl ? { backgroundImage: `linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.12)), url("${project.coverUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
                 <div className="project-art-top"><span>{project.category}</span><span>({project.number})</span></div>
                 <div className="project-art-center">
@@ -150,6 +152,7 @@ export default async function Home() {
                 <div><h3>{project.name}</h3><p>{project.note}</p></div>
                 <span className="project-arrow">↗</span>
               </div>
+              </a>
             </article>
           ))}
         </div>
