@@ -1,3 +1,5 @@
+import { getPortfolioProjects } from "../lib/sanity";
+
 const projects = [
   {
     number: "01",
@@ -65,7 +67,22 @@ const services = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const liveProjects = await getPortfolioProjects();
+  const visibleProjects = liveProjects.length
+    ? liveProjects.map((project: { title: string; category: string; client?: string; year?: number; role?: string; summary?: string; coverUrl?: string }, index: number) => ({
+        number: String(index + 1).padStart(2, "0"),
+        name: project.title,
+        category: project.category === "video-editing" ? "Video Editing" : project.category === "graphic-design" ? "Graphic Design" : "Creative Direction",
+        type: project.category,
+        className: project.category === "video-editing" ? "project-stories" : project.category === "graphic-design" ? "project-spendify" : "project-mbk",
+        mark: project.category === "video-editing" ? "PLAY" : project.title.slice(0, 3).toUpperCase(),
+        headline: project.summary || project.title,
+        note: [project.client, project.role, project.year].filter(Boolean).join(" · ") || "Selected portfolio project",
+        coverUrl: project.coverUrl,
+      }))
+    : projects;
+
   return (
     <main>
       <header className="site-header">
@@ -119,9 +136,9 @@ export default function Home() {
           <p className="section-note">A growing collection of visual ideas, brand moments and stories shaped with intention.</p>
         </div>
         <div className="project-grid">
-          {projects.map((project) => (
+          {visibleProjects.map((project) => (
             <article className="project-card" key={project.number}>
-              <div className={`project-art ${project.className}`}>
+              <div className={`project-art ${project.className}`} style={"coverUrl" in project && project.coverUrl ? { backgroundImage: `linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.12)), url("${project.coverUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
                 <div className="project-art-top"><span>{project.category}</span><span>({project.number})</span></div>
                 <div className="project-art-center">
                   <span className="project-mark">{project.mark}</span>
@@ -136,7 +153,7 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <p className="work-footnote">PROJECT PREVIEWS ARE PLACEHOLDERS — FINAL CASE STUDY ARTWORK WILL BE ADDED THROUGH THE PORTFOLIO CMS.</p>
+        {liveProjects.length === 0 && <p className="work-footnote">DESIGNED PREVIEWS ARE SHOWN UNTIL PROJECTS ARE PUBLISHED IN THE PORTFOLIO CMS.</p>}
       </section>
 
       <section className="services-section" id="services">
