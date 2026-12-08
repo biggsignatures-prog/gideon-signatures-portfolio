@@ -127,7 +127,7 @@ export default async function Home() {
         <div className="hero-foot">
           <span>SCROLL TO EXPLORE</span>
           <span className="scroll-line" />
-          <span>AVAILABLE FOR SELECT PROJECTS <b>↗</b></span>
+          <span>DESIGN · VIDEO · CREATIVE <b>↗</b></span>
         </div>
       </section>
 
@@ -178,7 +178,7 @@ export default async function Home() {
       </section>
 
       <section className="about-section section-shell" id="about">
-        <div className="about-stamp"><span>GS</span><small>CREATIVE<br />PRACTICE<br />EST. 2021</small></div>
+        <div className="about-stamp"><span>GS</span><small>CREATIVE<br />PRACTICE<br />DESIGN · STORY · IMPACT</small></div>
         <div className="about-copy">
           <p className="eyebrow">A LITTLE ABOUT ME</p>
           <h2>Design with a point of view.<br /><em>Stories with a pulse.</em></h2>
