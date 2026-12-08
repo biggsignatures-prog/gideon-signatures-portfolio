@@ -191,3 +191,7 @@ h2 { font-size: clamp(44px, 5.4vw, 72px); line-height: 1; letter-spacing: -.065e
   .case-gallery-image { min-height: 230px; }
   .case-footer { padding: 25px 5vw; flex-direction: column; align-items: flex-start; }
 }
+
+.project-link { display: block; }
+.project-link:hover .project-arrow { transform: translate(3px,-3px); }
+.project-arrow { transition: transform .2s ease; }
