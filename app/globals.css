@@ -160,3 +160,34 @@ h2 { font-size: clamp(44px, 5.4vw, 72px); line-height: 1; letter-spacing: -.065e
   .contact-inner { padding-top: 80px; }
   .contact-bottom { margin-top: 75px; gap: 20px; font-size: 7px; }
 }
+
+.case-study { min-height: 100vh; }
+.case-header { height: 82px; padding: 0 7vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.case-intro { padding: 105px 14vw 70px; }
+.case-intro h1 { font-size: clamp(52px, 8vw, 104px); margin: 0 0 25px; }
+.case-summary { max-width: 600px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.case-facts { display: flex; gap: 70px; margin-top: 48px; flex-wrap: wrap; }
+.case-facts div { display: flex; flex-direction: column; gap: 8px; }
+.case-facts small { font-family: var(--mono); font-size: 8px; letter-spacing: .15em; color: var(--muted); }
+.case-facts strong { font-size: 12px; font-weight: 500; }
+.case-cover { margin: 0 7vw; height: min(58vw, 620px); min-height: 280px; background-size: cover; background-position: center; background-color: #d9d9c9; }
+.case-body { max-width: 760px; margin: 90px auto; padding: 0 28px; color: #555a50; font-size: 15px; line-height: 2; }
+.case-body h2, .case-body h3 { color: var(--ink); margin: 35px 0 12px; }
+.case-video { text-align: center; margin: 50px 0; }
+.case-video a, .case-footer a { border-bottom: 1px solid currentColor; padding-bottom: 5px; font-size: 12px; }
+.case-gallery { padding: 0 7vw 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.case-gallery-image { min-height: 300px; background-size: cover; background-position: center; background-color: #d9d9c9; }
+.case-footer { border-top: 1px solid var(--line); padding: 30px 7vw; display: flex; justify-content: space-between; gap: 20px; align-items: center; font-family: var(--mono); font-size: 8px; letter-spacing: .12em; }
+.not-found { min-height: 80vh; padding: 16vh 10vw; }
+.not-found h1 { font-size: clamp(60px, 9vw, 110px); margin-bottom: 25px; }
+.not-found > p:not(.eyebrow) { color: var(--muted); margin-bottom: 28px; }
+@media (max-width: 600px) {
+  .case-header { padding: 0 5vw; }
+  .case-header .text-link { font-size: 9px; }
+  .case-intro { padding: 75px 7vw 45px; }
+  .case-facts { gap: 25px; margin-top: 35px; }
+  .case-cover { margin: 0 5vw; }
+  .case-gallery { grid-template-columns: 1fr; padding: 0 5vw 70px; }
+  .case-gallery-image { min-height: 230px; }
+  .case-footer { padding: 25px 5vw; flex-direction: column; align-items: flex-start; }
+}
