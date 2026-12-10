@@ -155,10 +155,12 @@ export default async function Home() {
               <a className="project-link" href={"slug" in project && project.slug ? `/work/${project.slug}` : "#contact"}>
               <div className={`project-art ${project.className}`} style={"coverUrl" in project && project.coverUrl ? { backgroundImage: `linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.12)), url("${project.coverUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
                 <div className="project-art-top"><span>{project.category}</span><span>({project.number})</span></div>
-                <div className="project-art-center">
-                  <span className="project-mark">{project.mark}</span>
-                  <strong>{project.headline}</strong>
-                </div>
+                {!("coverUrl" in project && project.coverUrl) && (
+                  <div className="project-art-center">
+                    <span className="project-mark">{project.mark}</span>
+                    <strong>{project.headline}</strong>
+                  </div>
+                )}
                 <div className="project-art-bottom"><span>GIDEON SIGNATURES</span><span>SELECTED WORK / 2026</span></div>
               </div>
               <div className="project-meta">
